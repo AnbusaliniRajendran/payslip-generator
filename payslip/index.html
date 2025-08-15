@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payslip Generator</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- 🔐 Login Section -->
+  <section id="loginSection" class="login-container">
+    <h2 class="login-title">Check In</h2>
+    <div class="login-card">
+      <img src="Image/logo.png" alt="Login Visual" class="login-image" />
+      <div class="login-form">
+        <input type="text" id="adminUser" placeholder="👤 Username" />
+        <input type="password" id="adminPass" placeholder="🔒 Password" />
+        <button type="button" onclick="login()">🔓 Login</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧾 Main Dashboard -->
+  <div class="container" id="mainContainer" style="display: none;">
+    <aside class="sidebar">
+      <h2>Look Into</h2>
+      <ul id="tabs">
+        <li data-tab="overview">Overview</li>
+        <li data-tab="payroll">Payroll</li>
+        <li data-tab="payslip">Payslip</li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1>Welcome! Have a Good Day 😊</h1>
+        <input type="search" placeholder="Search..." />
+        <div class="icons">
+          <span>🔔</span>
+          <img src="Image/profile.png" alt="Profile" />
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="themeToggle" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <!-- 🧭 Overview Tab -->
+      <section id="overviewTab" class="tab-section" style="display: block;">
+        <h2>Overview</h2>
+        <p>This dashboard helps you manage payroll and generate payslips efficiently.</p>
+      </section>
+
+      <!-- 🧾 Payroll Tab -->
+      <section id="payrollTab" class="tab-section" style="display: none;">
+        <h2>Payroll Details</h2>
+        <form id="payrollForm">
+          <input type="text" id="name" placeholder="Employee Name" required />
+          <input type="text" id="role" placeholder="Employee Role" required />
+          <input type="text" id="empId" placeholder="Employee ID" required />
+          <input type="month" id="payrollMonth" required />
+          <input type="number" id="salary" placeholder="Basic Salary (₹)" required />
+          <input type="number" id="workingDays" placeholder="Working Days" required />
+          <input type="number" id="presentDays" placeholder="Present Days" required />
+          <input type="number" id="leaveDays" placeholder="Leave Days" required />
+          <input type="number" id="additions" placeholder="Additions (₹)" required />
+          <input type="number" id="deductions" placeholder="Deductions (₹)" required />
+          <input type="file" id="photoUpload" accept="image/*" />
+          <img id="photoPreview" width="100" height="100" style="display: none;" />
+          <div class="buttons">
+            <button type="button" onclick="downloadPDF()">Download PDF</button>
+            <button type="submit">Submit Payroll</button>
+            <button type="reset">Cancel</button>
+          </div>
+        </form>
+
+        <section class="history-view">
+          <h2>Payslip History</h2>
+          <div id="historyList"></div>
+        </section>
+      </section>
+
+      <!-- 📄 Payslip Tab -->
+      <section id="payslipTab" class="tab-section" style="display: none;">
+        <h2>Payslip</h2>
+        <div id="payslipSection"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="JS/script.js"></script>
+</body>
+</html>
